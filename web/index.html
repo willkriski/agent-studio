@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+  <title>Agent Studio · How autonomy works</title>
+  <style>/* style */</style>
+</head>
+<body>
+  <header><div class="wrap row">
+    <div class="brand">
+      <svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true">
+        <rect width="40" height="40" rx="10" fill="#132444"/>
+        <path d="M20 6 34 14 20 22 6 14Z" fill="#a69bff"/>
+        <path d="M6 20 20 28 34 20 M6 26 20 34 34 26" fill="none" stroke="#b5f7e8" stroke-width="3"/>
+      </svg>Agent Studio
+    </div>
+    <div class="tools"><button id="walk">Operating model</button><button id="trace">Review console</button><button id="export">Export JSON</button></div>
+  </div></header>
+  <main class="wrap" id="overview">
+    <div class="intro">
+      <div class="eyebrow">Architecture walkthrough &nbsp; / &nbsp; Offline demo</div>
+      <h1>From human direction to autonomous work</h1>
+      <p>Choose who starts the work. Then pause the project or exhaust its budget to see what the Lead does.</p>
+    </div>
+    <div class="steps" role="group" aria-label="Level of autonomy">
+      <button data-level="manual">Human-led<span>You guide each step</span></button>
+      <button data-level="delegate">Delegated<span>One request, several roles</span></button>
+      <button data-level="event">Event-driven<span>Evidence starts a review</span></button>
+      <button data-level="goal">Goal-driven<span>The Lead finds the next gap</span></button>
+    </div>
+    <div class="grid walkgrid">
+      <section class="panel plan" aria-live="polite">
+        <div class="row"><h2>Decision trace</h2><span>Motion Lab · Simulation</span></div>
+        <div id="pathway"></div>
+      </section>
+      <section class="panel guard">
+        <h2>Owner controls</h2>
+        <div class="choices" role="group" aria-label="Simulated project controls">
+          <button data-control="open">Available</button>
+          <button data-control="paused">Paused</button>
+          <button data-control="spent">At limit</button>
+        </div>
+        <div id="permission" aria-live="polite"></div>
+        <div class="row">Available slots <strong id="slots"></strong></div>
+        <div class="row">Responsible role <strong id="role"></strong></div>
+        <div class="row">Release authority <strong>Human only</strong></div>
+        <button id="inspect">Inspect the timing review</button>
+      </section>
+    </div>
+    <p class="callout"><b>What the dashboard should prove</b> A worker waking up, reading the source and completing an assignment are separate events. Record each one.</p>
+  </main>
+  <main class="wrap" id="case" hidden>
+    <div class="intro row">
+      <div><div class="eyebrow">Motion Lab &nbsp; / &nbsp; Timing report</div><h1 id="question"></h1></div>
+      <span class="verdict" id="verdict" role="status"></span>
+    </div>
+    <div class="switch row">
+      <div class="choices" role="group" aria-label="Choose scenario">
+        <button data-mode="complete">Complete review</button>
+        <button data-mode="omit">Drop a finding</button>
+        <button data-mode="skip">Skip a challenge</button>
+      </div>
+      <span id="context">Synthetic evidence · Simulated responses</span>
+    </div>
+    <section class="graph" aria-label="Review workflow">
+      <div class="row"><h2>Agent workflow</h2><div id="stats"></div></div>
+      <div class="path">
+        <svg class="links" viewBox="0 0 1000 200" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M130 100H187C223 100 202 46 242 46H335 M187 100C223 100 202 154 242 154H335 M335 46H430C474 46 445 100 487 100H940 M335 154H430C474 154 445 100 487 100"/>
+          <circle cx="187" cy="100" r="4"/><circle cx="487" cy="100" r="4"/>
+        </svg>
+        <button class="node signal" data-step="signal"><b>Input report</b><small>120 matched pairs</small></button>
+        <button class="node lead" data-step="lead"><b>Lead</b><small>Typical delay</small></button>
+        <button class="node specialist" data-step="specialist"><b>QA specialist</b><small>Tail latency</small></button>
+        <button class="node review" data-step="review"><b>Reviewer</b><small>Independent check</small></button>
+        <button class="node synthesis" data-step="synthesis"><b>Synthesis</b><small>Account for findings</small></button>
+      </div>
+      <div class="decision" id="decision" aria-live="polite"></div>
+    </section>
+    <div class="grid">
+      <section class="panel"><div class="row"><h2>Finding ledger</h2><span id="coverage"></span></div><div id="records"></div></section>
+      <section class="panel"><div class="row"><h2>Replay metrics</h2><span>Lower is better</span></div>
+        <div class="legend"><span>Baseline</span><span>Candidate</span></div>
+        <div id="metrics"></div>
+      </section>
+    </div>
+    <footer id="limit"></footer>
+    <dialog><div class="row"><h2 id="stage"></h2><button id="dismiss">Close</button></div><p id="message"></p><div id="evidence"></div></dialog>
+  </main>
+  <script type="module">/* application */</script>
+</body>
+</html>

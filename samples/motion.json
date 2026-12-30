@@ -1,0 +1,13 @@
+{
+  "project": "motion-lab",
+  "day": "2025-03-12",
+  "trigger": "timing-report",
+  "objective": "Reduce input delay without making the slowest gestures less responsive.",
+  "question": "Should we keep the new input buffer?",
+  "protocol": "Compare matched replays at the same sampling rate. Hold if any guardrail regresses.",
+  "evidence": {
+    "pairs": 120,
+    "reference": { "median": 48, "p95": 84, "missed": 4 },
+    "candidate": { "median": 32, "p95": 116, "missed": 4 }
+  }
+}
